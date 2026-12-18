@@ -62,7 +62,7 @@ tarayıcı (index.html + web/*.js)                         Vercel fonksiyonu (ap
 
 **Teknolojiler**
 - Arayüz: düz JavaScript (ES modülleri) ve gridstack.js 10.3.1.
-- LLM: OpenRouter, `nvidia/nemotron-3.5-super-vl:free`; yedek model `particle-ai/particle-1:free`.
+- LLM: OpenRouter, `nvidia/nemotron-3.5-super-vl:free`. Model yanıt vermezse yedek, kural tabanlı ayrıştırıcıdır.
 - Hava durumu: Open-Meteo (anahtarsız).
 - Barındırma: Vercel.
 
