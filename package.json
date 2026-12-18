@@ -1,0 +1,10 @@
+{
+  "name": "ai-native-tuval",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "eval": "node tools/eval.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

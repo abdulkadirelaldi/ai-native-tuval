@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tuval — niyetten kutuya</title>
+  <meta name="description" content="Boş bir tuval. Ne istediğini yaz, yapay zekâ kutuyu önersin, sen sakla.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='12' height='12' rx='3' fill='%234f46e5'/%3E%3Crect x='17' y='3' width='12' height='7' rx='3' fill='%23a5b4fc'/%3E%3Crect x='3' y='17' width='12' height='12' rx='3' fill='%23a5b4fc'/%3E%3Crect x='17' y='12' width='12' height='17' rx='3' fill='%234f46e5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@10.3.1/dist/gridstack.min.css">
+  <link rel="stylesheet" href="web/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/gridstack@10.3.1/dist/gridstack-all.js" defer></script>
+  <script type="module" src="web/app.js"></script>
+</head>
+<body>
+  <!-- Giriş -->
+  <main id="loginView" class="login" hidden>
+    <form id="loginForm" class="login-card" autocomplete="off">
+      <div class="brand"><span class="logo" aria-hidden="true"></span> Tuval</div>
+      <h1>Boş bir sayfa, senin niyetinle dolar.</h1>
+      <p class="muted">Kullanıcı adı ve PIN ile gir. İlk girişte hesabın oluşturulur; tuvalin yalnızca sana görünür.</p>
+      <label>Kullanıcı adı <input id="loginUser" name="user" required minlength="2" maxlength="32" autocapitalize="off" spellcheck="false"></label>
+      <label>PIN <input id="loginPin" name="pin" type="password" required minlength="4" maxlength="64"></label>
+      <p id="loginError" class="error" role="alert" hidden></p>
+      <button class="btn primary" type="submit">Giriş yap</button>
+    </form>
+  </main>
+
+  <!-- Tuval -->
+  <div id="appView" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="logo" aria-hidden="true"></span> Tuval</div>
+      <div class="top-right">
+        <span id="userName" class="user"></span>
+        <button id="logoutBtn" class="btn ghost small" type="button">Çıkış</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div id="empty" class="empty" hidden>
+        <p class="empty-title">Tuvalin boş.</p>
+        <p class="muted">Aşağıya ne görmek istediğini yaz ya da söyle. Örneğin:</p>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="grid-stack" id="grid"></div>
+    </main>
+
+    <div class="dock">
+      <section id="preview" class="preview" hidden aria-live="polite">
+        <div class="preview-head">
+          <span id="previewKind" class="pill"></span>
+          <span id="previewQuestion" class="preview-q">Saklayayım mı?</span>
+        </div>
+        <div id="previewFrame" class="preview-frame"></div>
+        <div class="preview-actions">
+          <button id="noBtn" class="btn ghost" type="button">Hayır</button>
+          <button id="yesBtn" class="btn primary" type="button">Evet, sakla</button>
+        </div>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <form id="cmd" class="cmd" autocomplete="off">
+        <div id="editChip" class="edit-chip" hidden>
+          <span id="editLabel"></span>
+          <button id="editCancel" type="button" aria-label="İyileştirmeyi iptal et">×</button>
+        </div>
+        <input id="intent" maxlength="500" placeholder="Ne görmek istersin? Örn. “Final sınavıma geri sayım koy”" aria-label="Niyetini yaz">
+        <button id="micBtn" class="icon-btn" type="button" aria-label="Sesle söyle" title="Sesle söyle" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+        </button>
+        <button id="sendBtn" class="btn primary" type="submit">Oluştur</button>
+      </form>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+  </div>
+</body>
+</html>
