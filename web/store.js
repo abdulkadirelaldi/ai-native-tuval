@@ -59,11 +59,15 @@ export function logout() {
   try { localStorage.removeItem(SESSION); } catch { /* yok say */ }
 }
 
+const LAYOUT_VERSION = 2;  // ızgara birimi değişirse eski konumlar atılır, kutular yeniden yerleşir
+
 export function loadCanvas(user) {
   const c = read(canvasKey(user), null);
-  return c && Array.isArray(c.widgets) ? c : { version: 1, widgets: [] };
+  if (!c || !Array.isArray(c.widgets)) return { version: LAYOUT_VERSION, widgets: [] };
+  if (c.version !== LAYOUT_VERSION) c.widgets.forEach((w) => delete w.layout);
+  return c;
 }
 
 export function saveCanvas(user, canvas) {
-  return write(canvasKey(user), { version: 1, savedAt: Date.now(), widgets: canvas.widgets });
+  return write(canvasKey(user), { version: LAYOUT_VERSION, savedAt: Date.now(), widgets: canvas.widgets });
 }

@@ -1,0 +1,5 @@
+.env
+tests/
+tools/
+docs/
+*.md

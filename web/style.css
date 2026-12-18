@@ -269,7 +269,7 @@ button { font: inherit; }
 .preview-frame { display: flex; justify-content: center; }
 .preview-card {
   width: min(100%, calc(var(--pw, 2) * 180px));
-  height: calc(var(--ph, 1) * 136px);
+  height: calc(var(--ph, 1) * 184px);
   box-shadow: none; border-style: dashed;
 }
 .preview-card .wg-head { cursor: default; }

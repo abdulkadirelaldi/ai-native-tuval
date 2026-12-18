@@ -4,7 +4,7 @@ import { renderBody, h } from "./render.js";
 import { TYPE_LABELS } from "../shared/widgets.js";
 
 const $ = (id) => document.getElementById(id);
-const COLS = 12, UNIT_W = 3, UNIT_H = 2;          // kutu w 1–4 → 3–12 sütun, h 1–3 → 2–6 satır
+const COLS = 12, UNIT_W = 3, UNIT_H = 4;          // kutu w 1–4 → 3–12 sütun, h 1–3 → 4–12 satır (44 px)
 const REQUEST_TIMEOUT_MS = 25000;
 const EXAMPLES = [
   "Final sınavıma 15 Ocak 09:00'a geri sayım koy",
@@ -89,7 +89,7 @@ function start(u, created) {
     return;
   }
   grid = GridStack.init({
-    column: COLS, cellHeight: 64, margin: 8, float: true, animate: true,
+    column: COLS, cellHeight: 44, margin: 8, float: true, animate: true,
     handle: ".wg-head", resizable: { handles: "se, e, s" },
     columnOpts: { breakpointForWindow: true, breakpoints: [{ w: 720, c: 1 }] },
   }, $("grid"));
@@ -132,7 +132,7 @@ function teardown() {
 function mount(w) {
   const L = w.layout || { w: w.w * UNIT_W, h: w.h * UNIT_H };
   const item = h("div", { class: "grid-stack-item", "gs-id": w.id, "gs-w": L.w, "gs-h": L.h,
-    ...(L.x !== undefined ? { "gs-x": L.x, "gs-y": L.y } : { "gs-auto-position": "true" }), "gs-min-w": 2, "gs-min-h": 2 });
+    ...(L.x !== undefined ? { "gs-x": L.x, "gs-y": L.y } : { "gs-auto-position": "true" }), "gs-min-w": 2, "gs-min-h": 3 });
   const body = h("div", { class: "wg-body" });
   const title = h("span", { class: "wg-title", text: w.title });
   const kind = h("span", { class: `wg-kind k-${w.type}`, text: TYPE_LABELS[w.type] });
