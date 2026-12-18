@@ -3,7 +3,6 @@
 import { LLM_SCHEMA, TYPES } from "./widgets.js";
 
 export const DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free";
-export const BACKUP_MODEL = "particle-ai/particle-1:free";
 
 export const SYSTEM = [
   "Sen bir web tuvali için KUTU TASARLAYICISISIN. Kullanıcı Türkçe bir niyet yazar; sen bunu aşağıdaki",
@@ -52,7 +51,7 @@ export class LlmError extends Error {
 }
 
 export async function callLlm(intent, opts = {}) {
-  const { key, model = DEFAULT_MODEL, timeoutMs = 20000, maxTokens = 500, fetchImpl = fetch, now, current } = opts;
+  const { key, model = DEFAULT_MODEL, timeoutMs = 20000, maxTokens = 1500, fetchImpl = fetch, now, current } = opts;
   if (!key) throw new LlmError("no_key", "Sunucuda LLM anahtarı tanımlı değil.");
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -66,14 +65,14 @@ export async function callLlm(intent, opts = {}) {
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           model,
-          models: model === BACKUP_MODEL ? [model] : [model, BACKUP_MODEL],
           messages: buildMessages(intent, { now, current }),
           response_format: RESPONSE_FORMAT,
           provider: { require_parameters: true },
           temperature: 0,
           max_tokens: maxTokens,
           usage: { include: true },
-          reasoning: { enabled: false },
+          // nemotron'da düşünme kapatılır (~1 sn); glm gibi düşünmesi zorunlu modellerde en düşük seviye
+          reasoning: model.startsWith("nvidia/") ? { enabled: false } : { effort: "low", exclude: true },
         }),
       });
     } catch (e) {
