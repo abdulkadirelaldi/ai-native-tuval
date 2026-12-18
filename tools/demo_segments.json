@@ -1,0 +1,69 @@
+[
+ {
+  "start": 1.0,
+  "end": 10.5,
+  "speed": 1.2,
+  "caption": "Giriş: kullanıcı adı + PIN · ilk girişte hesap oluşur, tuval yalnızca sana ait"
+ },
+ {
+  "start": 10.5,
+  "end": 20.5,
+  "caption": "Boş tuval → niyet yazılır → LLM kutu tanımı önerir: “Saklayayım mı?”"
+ },
+ {
+  "start": 20.5,
+  "end": 27,
+  "caption": "Evet → 1. kutu (geri sayım) tuvale sabitlenir"
+ },
+ {
+  "start": 27,
+  "end": 41,
+  "speed": 1.6,
+  "caption": "2. kutu: “Bugünkü yapılacaklarım: rapor yaz, spor, market” → Evet"
+ },
+ {
+  "start": 41,
+  "end": 57,
+  "speed": 1.6,
+  "caption": "“Tokyo saati” önerildi → Hayır → kutu atılır, tuvale eklenmez"
+ },
+ {
+  "start": 57,
+  "end": 71,
+  "speed": 1.6,
+  "caption": "3. kutu: Samsun hava durumu (Open-Meteo canlı veri) → Evet"
+ },
+ {
+  "start": 71,
+  "end": 84,
+  "speed": 1.4,
+  "caption": "4. kutu: grafik → tuvalde 4 kutu"
+ },
+ {
+  "start": 113,
+  "end": 122,
+  "caption": "Başlığından sürükle → kutu taşınır ve bırakıldığı yerde kalır"
+ },
+ {
+  "start": 124,
+  "end": 131,
+  "caption": "Köşesinden çek → kutu boyutlandırılır"
+ },
+ {
+  "start": 138,
+  "end": 160,
+  "speed": 1.5,
+  "caption": "✎ İyileştir: “ilerleme çubuğu ekle” → önizleme → Evet, güncelle"
+ },
+ {
+  "start": 162.5,
+  "end": 172,
+  "caption": "Madde işaretlenir · sil düğmesiyle grafik silinir (Geri al seçeneği)"
+ },
+ {
+  "src": "reload.mp4",
+  "start": 2.5,
+  "end": 10.5,
+  "caption": "Sayfa yenilendi (Cmd+R) → kutular aynı yerde ve boyutta"
+ }
+]

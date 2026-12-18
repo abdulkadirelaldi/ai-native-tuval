@@ -5,7 +5,7 @@ Boş bir sayfayla başlarsın. Ne görmek istediğini yazarsın (ya da söylersi
 YZM301 Yazılım Gerçekleme ve Test · Bonus Ödev, Kısım 2 (AI-native tuval)
 
 - **Canlı:** https://ai-native-tuval.vercel.app
-- **Demo videosu:** _(YouTube bağlantısı eklenecek)_
+- **Demo videosu:** _(YouTube bağlantısı eklenecek)_ · yerel kopya: [docs/demo.mp4](docs/demo.mp4) (1 dk 58 sn)
 - **Değerlendirme raporu:** [docs/eval.md](docs/eval.md)
 
 | Boş tuval | Önizleme: “Saklayayım mı?” | En az 4 kutulu tuval |
