@@ -6,6 +6,7 @@ YZM301 Yazılım Gerçekleme ve Test · Bonus Ödev, Kısım 2 (AI-native tuval)
 
 - **Canlı:** https://ai-native-tuval.vercel.app
 - **Demo videosu:** https://youtu.be/PyMTbLNYdqM (YouTube, liste dışı) · yerel kopya: [docs/demo.mp4](docs/demo.mp4) (1 dk 58 sn)
+- **Kısım 1 – FDE başvurusu kanıtı:** https://youtu.be/RO1c1SUftX4 (YouTube, liste dışı) · Lucida AI, Forward Deployed Engineer (24.12.2026, LinkedIn Kolay Başvuru)
 - **Değerlendirme raporu:** [docs/eval.md](docs/eval.md)
 
 | Boş tuval | Önizleme: “Saklayayım mı?” | En az 4 kutulu tuval |
